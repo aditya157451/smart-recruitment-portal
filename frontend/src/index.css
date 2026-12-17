@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/* Design tokens: evergreen + marigold on a cool mist ground. */
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
+
+  --color-ink: #132221;
+  --color-mist: #f3f6f5;
+  --color-line: #dfe7e5;
+
+  --color-pine-50: #eef5f3;
+  --color-pine-100: #dcebe8;
+  --color-pine-200: #b7d6d1;
+  --color-pine-500: #3c8f89;
+  --color-pine-600: #2a7d79;
+  --color-pine-700: #1d6461;
+  --color-pine-800: #154e4c;
+  --color-pine-900: #0e3b3a;
+  --color-pine-950: #0a2a29;
+
+  --color-marigold-100: #fdefd6;
+  --color-marigold-300: #f8cd84;
+  --color-marigold-400: #f6be63;
+  --color-marigold-500: #f2a93b;
+  --color-marigold-600: #d98d1e;
+  --color-marigold-800: #8a560c;
+
+  --color-brick-50: #fbeceb;
+  --color-brick-600: #c2453d;
+  --color-brick-800: #8e2c26;
+
+  --color-slateblue-50: #eef1f7;
+  --color-slateblue-600: #5b6b8c;
+  --color-slateblue-800: #3c4762;
+
+  --color-leaf-50: #e9f5ee;
+  --color-leaf-600: #2f855a;
+  --color-leaf-800: #1f5b3d;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-mist font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-ink; font-variation-settings: "wdth" 100; letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid var(--color-marigold-500); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-marigold-300); color: var(--color-ink); }
+}
+
+@utility input {
+  @apply block w-full rounded-[10px] border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink transition-colors placeholder:text-ink/40 hover:border-pine-200 focus:border-pine-600 focus:ring-4 focus:ring-pine-100 focus:outline-none disabled:bg-mist;
+}
+@utility input-error {
+  @apply border-brick-600 focus:border-brick-600 focus:ring-brick-50;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-ink/80;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[background-color,transform,box-shadow] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-pine-900 text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset] hover:bg-pine-800;
+}
+@utility btn-accent {
+  @apply btn bg-marigold-500 text-ink hover:bg-marigold-400;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:border-pine-200 hover:bg-pine-50;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The application pass "prints" out of its slot once, after a successful submit. */
+@keyframes pass-print {
+  from { transform: translateY(-38%); clip-path: inset(-60px -60px 62% -60px); }
+  to { transform: translateY(0); clip-path: inset(-60px -60px -80px -60px); }
+}
+.pass-print { animation: pass-print 700ms var(--ease-out-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
