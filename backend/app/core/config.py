@@ -2,6 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -43,6 +44,16 @@ class Settings(BaseSettings):
     SEED_ADMIN_PASSWORD: str = "Admin@12345"
     SEED_HR_EMAIL: str = "hr@example.com"
     SEED_HR_PASSWORD: str = "Hr@12345"
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def use_psycopg_driver(cls, v: str) -> str:
+        """Hosts like Render give 'postgres://' or 'postgresql://' URLs.
+        SQLAlchemy needs the driver named, so rewrite them to psycopg 3."""
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -4,6 +4,7 @@
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
@@ -16,10 +17,11 @@ services:
       timeout: 3s
       retries: 10
     ports:
-      - "5432:5432"
+      - "5433:5432"   # 5433 on your laptop, so it doesn't clash with a local PostgreSQL
 
   backend:
     build: ./backend
+    restart: unless-stopped
     env_file:
       - path: ./backend/.env
         required: false
@@ -39,6 +41,7 @@ services:
 
   frontend:
     build: ./frontend
+    restart: unless-stopped
     depends_on:
       - backend
     ports:
